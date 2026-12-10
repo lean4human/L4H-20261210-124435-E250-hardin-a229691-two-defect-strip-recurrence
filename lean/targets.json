@@ -24,6 +24,30 @@
           "value": "这条递推式由初始项确定后续各项，为五列三着色数组提供了精确计数法。数组须恰有两条同色边，并按颜色首次出现的顺序编号。"
         }
       },
+      "review": {
+        "boundary_cases": "Only in-bounds bonds are listed by Fin 4 and successive rows. At the first recurrence index eight the right-hand terms are indices seven through two, while the OEIS offset is one.",
+        "correspondence": {
+          "conclusion": "The literal array counts satisfy the displayed signed six-term equality over the integers for every index at least eight.",
+          "correspondence": "The target uses the same width, alphabet, edge pairs and canonical-order predicate. Substituting the paper index m=t+8 gives the Lean equation coefficient by coefficient.",
+          "definitions": "The count is the cardinality of the finite rectangular array set filtered by exactly two equal-endpoint bonds and ascending first occurrences of colour labels.",
+          "hypotheses": "The strip has five columns, available labels 0, 1 and 2 and only internal horizontal and antidiagonal bonds. The recurrence starts at integer index eight.",
+          "reviewer": "site-review-uU8Ob2TifkXWYilqGgRpPdBmSj3IMLcBhfeLbUgmfT8",
+          "scope": "The source target is the first empirical recurrence. Mathar’s generating function and the archive’s recurrence-minimality question are separate statements.",
+          "source_statement": "OEIS A229691, FORMULA first empirical line with n>7, read with NAME and OFFSET and the registered issue #30838 statement echo."
+        },
+        "dependencies": "The manuscript definition is realized by the Finset filter, the row-list bond count and the lifted row-major order. The pinned upstream result is evidence for the separate proof submission.",
+        "domains": "The source count is indexed by positive integers. The target helper uses natural indices and the recurrence reads only positive indices. Counts are finite cardinalities and the signed equality is over the integers.",
+        "evidence": {
+          "audit_sha256": "6c348650e2829c450955eb8f3e587c8ee505ed90cf4259f463ca1cd393d23f37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36e45830219cd474dc6270e7d7ba5411ec58f95a1d0e59c08a4327fc01ea81d0"
+        },
+        "nonvacuity": "The one-row array (0,0,0,1,0) satisfies the counting predicates. The recurrence binder includes t=0, corresponding to the required first index eight.",
+        "preparer": "site-publication-65536eb5cc1787058c146febb1b14f4a8c5773a8",
+        "reviewer": "site-review-uU8Ob2TifkXWYilqGgRpPdBmSj3IMLcBhfeLbUgmfT8",
+        "source_sha256": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9",
+        "target_digest": "37a91ace8cd9740265ca5833d780b4e3a54db423c58ab0535758f0cfa8b3b3f5"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "65536eb5cc1787058c146febb1b14f4a8c5773a8",
         "sha256": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "37a91ace8cd9740265ca5833d780b4e3a54db423c58ab0535758f0cfa8b3b3f5"
     }
   }
