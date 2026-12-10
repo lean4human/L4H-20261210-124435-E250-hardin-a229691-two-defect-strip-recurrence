@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124435-E250-hardin-a229691-two-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following two conditions.\n\n- Exactly two bonds join cells of the same colour. Using zero-based coordinates, the bonds are the horizontal pairs $(i,j)$ and $(i,j+1)$ and the antidiagonal pairs $(i,j+1)$ and $(i+1,j)$, with both cells in the array. Each bond is counted once.\n- Colours are introduced in row-major order. Whenever a colour occurs, each smaller colour has already occurred in an earlier cell. A colour need not occur.\n\nProve that for every integer $n\\ge 8$,\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-729a(n-2)+4995a(n-3)\\\\\n       &-13122a(n-4)+14580a(n-5)-5832a(n-6).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A229691 recurrence for five-column three-colour arrays with two defects",
+          "value": "The recurrence determines all later counts from the initial terms. It gives an exact rule for counting five-column three-colour arrays with precisely two monochromatic bonds and colours named in order of first occurrence."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列两条条件的 $n\\times 5$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。\n\n- 恰有两条边连接同色单元格。下标从零开始，水平边连接 $(i,j)$ 与 $(i,j+1)$，反对角线边连接 $(i,j+1)$ 与 $(i+1,j)$。每条边的两个端点均须在数组内，每条边恰计一次。\n- 按逐行从左到右的顺序读取数组。每当某种颜色出现时，所有编号更小的颜色均已在之前的单元格中出现。允许有颜色从未出现。\n\n证明对每个整数 $n\\ge 8$ 都有\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-729a(n-2)+4995a(n-3)\\\\\n       &-13122a(n-4)+14580a(n-5)-5832a(n-6).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229691 五列双缺陷三着色递推",
+          "value": "这条递推式由初始项确定后续各项，为五列三着色数组提供了精确计数法。数组须恰有两条同色边，并按颜色首次出现的顺序编号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229691, FORMULA, first “Empirical” line (“for n>7”). NAME defines the array count and OFFSET gives the starting index 1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited for OEIS A229691, whose first empirical formula is the proposed recurrence. TrureTuring formalized the canonical array count and proved the full recurrence for all row counts at least eight.",
+        "revision": "65536eb5cc1787058c146febb1b14f4a8c5773a8",
+        "sha256": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9"
+      },
+      "state": "preparing",
+      "target_digest": "37a91ace8cd9740265ca5833d780b4e3a54db423c58ab0535758f0cfa8b3b3f5"
+    }
+  }
 }
