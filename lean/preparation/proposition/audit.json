@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width five stays fixed even for the one-row source case. The Lean helper also has a value at zero rows, which the recurrence never references.",
+      "clause": "array-domain",
+      "conclusion": "The resulting natural number is the cardinality of exactly the class of arrays named in the OEIS definition.",
+      "definitions": "Fin n × Fin 5 → Fin 3 encodes n rows, five columns and the three labels 0, 1 and 2. The filtered cardinality defines the count.",
+      "dependencies": "The array type is finite and Finset.univ enumerates all assignments. Taking the cardinality after filtering implements the source count.",
+      "hypotheses": "The width and palette are fixed. The defect condition and the canonical-order condition restrict the assignments in the filter.",
+      "nonvacuity": "The single row (0,0,0,1,0) is a canonical array with exactly two monochromatic horizontal bonds, so the filtered class can be nonempty.",
+      "quantifiers": "For each positive integer row number in the source, the count ranges over all assignments to the corresponding finite rectangle.",
+      "scope_and_credit": "This is the array class in the NAME of Hardin’s A229691. The target and the pinned TrureTuring count use the same width and palette.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Fin 4 index prevents column wraparound. The consecutive-row recursion prevents row wraparound and contributes no antidiagonals for a single row.",
+      "clause": "open-boundary-bonds",
+      "conclusion": "The first row contributes its horizontal bonds, and each subsequent row contributes its horizontal bonds and the antidiagonal bonds from its predecessor.",
+      "definitions": "The horizontal Finset uses (j,j+1). The antidiagonal Finset uses (j+1,j) with the first column in the upper row and the second in the lower row.",
+      "dependencies": "The graph is implemented by horizontal, antidiagonal, defects and tailDefects, and each candidate bond is tested in bondDefects.",
+      "hypotheses": "Both endpoints lie inside the strip. The specified edge families exhaust the graph, giving open boundaries and no vertical bonds.",
+      "nonvacuity": "Each of the four horizontal pairs is present in a single row. For two rows the four pairs from the first row to the second are also present.",
+      "quantifiers": "The horizontal pairs range over every row and the four adjacent column pairs. Antidiagonal pairs range over consecutive rows and the same four column pairs.",
+      "scope_and_credit": "The OEIS NAME specifies horizontal and antidiagonal connectivity. The archive at lines 29–35 fixes the endpoint convention for issue #30838.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arrays with zero, one or three defects are excluded. A one-row array is tested on horizontal bonds alone.",
+      "clause": "exact-defect-budget",
+      "conclusion": "The count includes an array precisely when the total defect budget is two and the separate row-major condition holds.",
+      "definitions": "bondDefects counts edges whose endpoint labels are equal. The recursive sum combines the in-row and adjacent-row counts.",
+      "dependencies": "The filter explicitly uses the result of defects horizontal antidiagonal on List.ofFn of the rows and compares it to 2.",
+      "hypotheses": "The equality to two is conjoined with canonicality. Exactly two is an equality on the total count of matching bonds.",
+      "nonvacuity": "The canonical row (0,0,0,1,0) has two matching bonds and passes the budget. A constant one-row array has four and fails.",
+      "quantifiers": "For each array the test is applied to the total across all bonds in all rows, including all bonds between consecutive rows.",
+      "scope_and_credit": "The budget is the “exactly two mistakes” clause of Hardin’s NAME, with the matching-label definition supplied in the registered archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a nonempty canonical array has label zero. Two used labels are allowed, and their first appearances must be in the order zero then one.",
+      "clause": "row-major-colour-normalization",
+      "conclusion": "Used labels first appear in ascending numeric order. Later appearances are allowed and each lower label has appeared before a higher one occurs.",
+      "definitions": "Canonical uses the lifted order via finProdFinEquiv, whose row-major rank on the five-column rectangle is 5i+j.",
+      "dependencies": "Canonical and finProdFinEquiv define the order used in the second filter conjunct. No quotient or requirement to use all three colours is added.",
+      "hypotheses": "The order is row first and left to right within each row. A label with no occurrence is allowed when larger labels do not require its prior appearance.",
+      "nonvacuity": "The row (0,0,0,1,0) satisfies the condition and has no occurrence of label two, as permitted by both the text and the Lean predicate.",
+      "quantifiers": "For each cell and each label smaller than its label, the condition requires an earlier cell carrying that smaller label.",
+      "scope_and_credit": "The condition makes the OEIS phrase “colors introduced in row-major 0..2 order” explicit as in the TrureTuring statement echo at line 44.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset a(1) is part of the sequence but lies outside the recurrence terms at index eight. No term at index zero is used.",
+      "clause": "sequence-offset-and-arithmetic",
+      "conclusion": "Each referenced term is in the OEIS domain and belongs to an integer equality. At index eight the oldest term is a(2).",
+      "definitions": "The target uses natural cardinalities and casts them to the integers in the recurrence. The source offset identifies the named sequence.",
+      "dependencies": "The left-hand integer cast fixes the type of the equality, and the right-hand products and sums use the same integer type.",
+      "hypotheses": "There is no fixed-initial-value hypothesis. The displayed coefficients act on the literal finite-array count, with signed integer subtraction.",
+      "nonvacuity": "The Lean parameter zero is permitted, so the statement includes the first required equality at index eight without an extra premise.",
+      "quantifiers": "The OEIS sequence index starts at one. The universal Lean parameter is natural and enumerates recurrence indices n+8.",
+      "scope_and_credit": "OFFSET 1,1 is read from Hardin’s entry. The signed reading follows the empirical formula and the pinned archive’s statement echo at line 45.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the equation reads a(8) in terms of a(7) through a(2). The conclusion makes no assertion at n=7.",
+      "clause": "six-term-recurrence",
+      "conclusion": "The six signed coefficients on lags one through six are 45, −729, 4995, −13122, 14580 and −5832, giving the asserted equality in the positive proof direction.",
+      "definitions": "a(n) denotes the filtered array cardinality from the preceding clauses, with a shift of eight for the universal Lean variable.",
+      "dependencies": "Target.lean defines the equation directly. The pinned result has the same six terms and shift after replacing its a by the target count.",
+      "hypotheses": "The array geometry, exact budget and canonical order are built into the count. The recurrence holds unconditionally in its stated index range.",
+      "nonvacuity": "The quantified recurrence has a first instance at n=8 and a next instance at n=9. Neither is made vacuous by an implication or an extra assumption.",
+      "quantifiers": "Every source integer n greater than seven is uniquely t+8 for a natural t. Lean quantifies over all such t.",
+      "scope_and_credit": "This is the first empirical formula of Hardin’s A229691 as registered in issue #30838. The Mathar formula and recurrence minimality have separate coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36e45830219cd474dc6270e7d7ba5411ec58f95a1d0e59c08a4327fc01ea81d0",
+  "repository": "lean4human/L4H-20261210-124435-E250-hardin-a229691-two-defect-strip-recurrence",
+  "reviewer_operation": "site-review-uU8Ob2TifkXWYilqGgRpPdBmSj3IMLcBhfeLbUgmfT8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME and OFFSET specify the finite array count and its index origin. The first FORMULA line gives the complete order-six equality at n>7. The archive for issue #30838 spells out the endpoint pairs, open boundaries and row-major condition. The frozen README and Target reproduce the count and the entire equality, with the source indices at least eight enumerated by t+8 and arithmetic in the integers. The second empirical line is Mathar’s separate generating-function formula, and the archive lists minimality separately.",
+  "source_digest": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9",
+  "target_id": "proposition"
+}

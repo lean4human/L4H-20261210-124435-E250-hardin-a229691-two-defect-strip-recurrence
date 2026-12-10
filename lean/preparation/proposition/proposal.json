@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following two conditions.",
+      "id": "array-domain",
+      "lean_fragment": "def HardinA229691.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 5 → Fin 3 =>\n    @HardinA229691.Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Exactly two bonds join cells of the same colour. Using zero-based coordinates, the bonds are the horizontal pairs $(i,j)$ and $(i,j+1)$ and the antidiagonal pairs $(i,j+1)$ and $(i+1,j)$, with both cells in the array. Each bond is counted once.",
+      "id": "open-boundary-bonds",
+      "lean_fragment": "def HardinA229691.horizontal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.castSucc, j.succ)\n\ndef HardinA229691.antidiagonal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.succ, j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly two bonds join cells of the same colour.",
+      "id": "exact-defect-budget",
+      "lean_fragment": "    HardinA229691.defects HardinA229691.horizontal HardinA229691.antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Colours are introduced in row-major order. Whenever a colour occurs, each smaller colour has already occurred in an earlier cell. A colour need not occur.",
+      "id": "row-major-colour-normalization",
+      "lean_fragment": "/-- Every smaller colour has already appeared in the chosen order. -/\ndef HardinA229691.Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strip has open boundaries, with only the specified horizontal and antidiagonal bonds. The sequence starts at $n=1$. The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "sequence-offset-and-arithmetic",
+      "lean_fragment": "  ∀ n : ℕ,\n    (HardinA229691.count (n + 8) : ℤ) =\n      45 * HardinA229691.count (n + 7) - 729 * HardinA229691.count (n + 6)\n        + 4995 * HardinA229691.count (n + 5) - 13122 * HardinA229691.count (n + 4)\n        + 14580 * HardinA229691.count (n + 3) - 5832 * HardinA229691.count (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 8$,\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-729a(n-2)+4995a(n-3)\\\\\n       &-13122a(n-4)+14580a(n-5)-5832a(n-6).\n\\end{aligned}\n$$",
+      "id": "six-term-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA229691.count (n + 8) : ℤ) =\n      45 * HardinA229691.count (n + 7) - 729 * HardinA229691.count (n + 6)\n        + 4995 * HardinA229691.count (n + 5) - 13122 * HardinA229691.count (n + 4)\n        + 14580 * HardinA229691.count (n + 3) - 5832 * HardinA229691.count (n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65536eb5cc1787058c146febb1b14f4a8c5773a8",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the literal canonical array count and the six-term integer recurrence for every row count at least eight.",
+      "credit": "OEIS A229691 credits R. H. Hardin and lists this equality as its first empirical formula. TrureTuring proves the registered recurrence in HardinA229691Strip.result.",
+      "motivation": "An exact recurrence gives a uniform rule for the counts of five-column arrays with exactly two monochromatic bonds once the starting values are known.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 5$ arrays with entries in $\\{0,1,2\\}$ that satisfy the following two conditions.\n\n- Exactly two bonds join cells of the same colour. Using zero-based coordinates, the bonds are the horizontal pairs $(i,j)$ and $(i,j+1)$ and the antidiagonal pairs $(i,j+1)$ and $(i+1,j)$, with both cells in the array. Each bond is counted once.\n- Colours are introduced in row-major order. Whenever a colour occurs, each smaller colour has already occurred in an earlier cell. A colour need not occur.\n\nProve that for every integer $n\\ge 8$,\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-729a(n-2)+4995a(n-3)\\\\\n       &-13122a(n-4)+14580a(n-5)-5832a(n-6).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A229691 recurrence for five-column three-colour arrays with two defects"
+    },
+    "zh": {
+      "contribution": "Lean 按原定义计数规范数组，并登记从第八项起对每个下标成立的六项整数递推。",
+      "credit": "OEIS A229691 署名 R. H. Hardin，所录递推是条目中的第一条经验公式。TrureTuring 的 HardinA229691Strip.result 证明了完整递推。",
+      "motivation": "五列数组的缺陷数固定为二。给定起始项后，这条递推式为随行数增长的规范数组计数提供统一的精确规则。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列两条条件的 $n\\times 5$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。\n\n- 恰有两条边连接同色单元格。下标从零开始，水平边连接 $(i,j)$ 与 $(i,j+1)$，反对角线边连接 $(i,j+1)$ 与 $(i+1,j)$。每条边的两个端点均须在数组内，每条边恰计一次。\n- 按逐行从左到右的顺序读取数组。每当某种颜色出现时，所有编号更小的颜色均已在之前的单元格中出现。允许有颜色从未出现。\n\n证明对每个整数 $n\\ge 8$ 都有\n$$\n\\begin{aligned}\na(n)={}&45a(n-1)-729a(n-2)+4995a(n-3)\\\\\n       &-13122a(n-4)+14580a(n-5)-5832a(n-6).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229691 五列双缺陷三着色递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124435-E250-hardin-a229691-two-defect-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "Only in-bounds bonds are listed by Fin 4 and successive rows. At the first recurrence index eight the right-hand terms are indices seven through two, while the OEIS offset is one.",
+    "correspondence": {
+      "conclusion": "The literal array counts satisfy the displayed signed six-term equality over the integers for every index at least eight.",
+      "correspondence": "The target uses the same width, alphabet, edge pairs and canonical-order predicate. Substituting the paper index m=t+8 gives the Lean equation coefficient by coefficient.",
+      "definitions": "The count is the cardinality of the finite rectangular array set filtered by exactly two equal-endpoint bonds and ascending first occurrences of colour labels.",
+      "hypotheses": "The strip has five columns, available labels 0, 1 and 2 and only internal horizontal and antidiagonal bonds. The recurrence starts at integer index eight.",
+      "reviewer": "site-review-uU8Ob2TifkXWYilqGgRpPdBmSj3IMLcBhfeLbUgmfT8",
+      "scope": "The source target is the first empirical recurrence. Mathar’s generating function and the archive’s recurrence-minimality question are separate statements.",
+      "source_statement": "OEIS A229691, FORMULA first empirical line with n>7, read with NAME and OFFSET and the registered issue #30838 statement echo."
+    },
+    "dependencies": "The manuscript definition is realized by the Finset filter, the row-list bond count and the lifted row-major order. The pinned upstream result is evidence for the separate proof submission.",
+    "domains": "The source count is indexed by positive integers. The target helper uses natural indices and the recurrence reads only positive indices. Counts are finite cardinalities and the signed equality is over the integers.",
+    "nonvacuity": "The one-row array (0,0,0,1,0) satisfies the counting predicates. The recurrence binder includes t=0, corresponding to the required first index eight.",
+    "preparer": "site-publication-65536eb5cc1787058c146febb1b14f4a8c5773a8",
+    "reviewer": "site-review-uU8Ob2TifkXWYilqGgRpPdBmSj3IMLcBhfeLbUgmfT8",
+    "source_sha256": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9",
+    "target_digest": "37a91ace8cd9740265ca5833d780b4e3a54db423c58ab0535758f0cfa8b3b3f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229691, FORMULA, first “Empirical” line (“for n>7”). NAME defines the array count and OFFSET gives the starting index 1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited for OEIS A229691, whose first empirical formula is the proposed recurrence. TrureTuring formalized the canonical array count and proved the full recurrence for all row counts at least eight.",
+    "revision": "65536eb5cc1787058c146febb1b14f4a8c5773a8",
+    "sha256": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9"
+  },
+  "source_digest": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9",
+  "sources": {
+    "README.md": {
+      "sha256": "17d37bd78ae0d2e3211b47adeda17f102a696451469e97950457b4a485f335a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HardinA229691.horizontal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.castSucc, j.succ)\n\ndef HardinA229691.antidiagonal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.succ, j.castSucc)\n\n/-- Count matching colours along the given pairs of column indices. -/\ndef HardinA229691.bondDefects {q k : ℕ}\n    (edges : Finset (Fin k × Fin k)) (r t : Fin k → Fin q) : ℕ :=\n  (edges.filter fun edge => r edge.1 = t edge.2).card\n\ndef HardinA229691.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts => HardinA229691.bondDefects V r t + HardinA229691.bondDefects H t t +\n      HardinA229691.tailDefects H V t ts\n\ndef HardinA229691.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229691.bondDefects H r r + HardinA229691.tailDefects H V r rs\n\n/-- Every smaller colour has already appeared in the chosen order. -/\ndef HardinA229691.Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n/-- A229691 counts arrays with exactly two defects in row-major canonical form. -/\ndef HardinA229691.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 5 → Fin 3 =>\n    @HardinA229691.Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229691.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 5 → Fin 3 =>\n    HardinA229691.defects HardinA229691.horizontal HardinA229691.antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    @HardinA229691.Canonical (Fin n × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A).card\n\n/-- OEIS A229691, the displayed recurrence at each index at least eight. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA229691.count (n + 8) : ℤ) =\n      45 * HardinA229691.count (n + 7) - 729 * HardinA229691.count (n + 6)\n        + 4995 * HardinA229691.count (n + 5) - 13122 * HardinA229691.count (n + 4)\n        + 14580 * HardinA229691.count (n + 3) - 5832 * HardinA229691.count (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "37a91ace8cd9740265ca5833d780b4e3a54db423c58ab0535758f0cfa8b3b3f5"
+  },
+  "target_id": "proposition"
+}
